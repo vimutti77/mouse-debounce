@@ -1,0 +1,12 @@
+[package]
+name = "mouse_debounce"
+version = "0.1.0"
+edition = "2021"
+description = "Drops the false second click of a worn mouse switch on Windows"
+publish = false
+
+[profile.release]
+codegen-units = 1
+lto = true
+panic = "abort"
+strip = true
