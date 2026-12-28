@@ -1,24 +1,40 @@
 # mouse-debounce
 
-ตัวกรองคลิกเบิ้ลของเมาส์บน Windows อยู่ใน system tray เลือกปุ่มและตั้งค่า ms แยกกันได้ทีละปุ่ม
+[ภาษาไทย](README.th.md)
 
-## ใช้งาน
+Fixes a mouse that double-clicks when you click once. It sits in the Windows system tray and drops the false second click of a worn switch. Each button has its own on/off setting and threshold in milliseconds.
 
-1. เปิด `build\mouse_debounce.exe`
-2. คลิกไอคอนรูปเมาส์ใน system tray แล้วเลือกปุ่มกับค่า ms ค่าเริ่มต้นคือ Back กับ Forward ที่ 80 ms
-3. ตัวเลข `blocked` ในเมนูคือจำนวนคลิกเบิ้ลที่กรองทิ้งไปแล้วตั้งแต่เปิดโปรแกรม
-4. ถ้าอยากให้เปิดพร้อมเครื่อง ให้ติ๊ก Start with Windows (จำ path ของ .exe ไว้ ถ้าย้ายไฟล์ต้องติ๊กใหม่)
+## Usage
 
-ค่าที่ตั้งไว้อยู่ใน `%APPDATA%\mouse_debounce\settings.txt` ถ้าอยากได้ค่าที่เมนูไม่มี (1-500) ให้แก้ไฟล์นี้แล้วเปิดโปรแกรมใหม่
+1. Download `mouse_debounce.exe` from the [latest release](https://github.com/vimutti77/mouse-debounce/releases/latest) and run it. There is nothing to install.
+2. Click the mouse icon in the system tray, then pick a button and a threshold. By default, only Back and Forward are filtered, at 80 ms.
+3. The `blocked` number in the menu is how many false clicks have been dropped since the program started.
+4. To run it when you sign in, tick **Start with Windows**. This remembers where the .exe is, so tick it again if you move the file.
+
+If deliberate double-clicks get dropped, lower the threshold. If false ones still get through, raise it.
+
+Settings are kept in `%APPDATA%\mouse_debounce\settings.txt`. For a value the menu does not list (1-500), edit that file and restart the program.
+
+Requires 64-bit Windows 10 version 1703 or later.
+
+### Windows SmartScreen warning
+
+The .exe is not code-signed, so Windows may show "Windows protected your PC" the first time you run it. Choose **More info**, then **Run anyway**, or build it yourself from the source.
 
 ## Build
+
+Needs [Rust](https://rustup.rs). There are no other dependencies.
 
     cargo test
     cargo build --release
 
-ปิดโปรแกรมจากเมนู Exit ก่อน แล้วคัดลอก `target\release\mouse_debounce.exe` ไปทับใน `build`
+The program ends up in `target\release\mouse_debounce.exe`.
 
-## ข้อจำกัด
+## Limitations
 
-- หน้าต่างที่รันแบบ admin จะไม่โดนกรอง ถ้าโปรแกรมนี้ไม่ได้รันแบบ admin ด้วย
-- ถ้าใช้ปุ่มแบบกดค้าง แล้วสวิตช์เด้งตอนเริ่มกด โปรแกรมปลายทางจะเห็นเป็นคลิกสั้นๆ แทนการกดค้าง
+- Windows that run as administrator are not filtered unless this program also runs as administrator.
+- If the switch bounces at the start of a press-and-hold, the target program sees a short click instead of a hold.
+
+## License
+
+Copyright 2026 vimutti77. Licensed under the [Apache License 2.0](LICENSE).
