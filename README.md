@@ -1,7 +1,5 @@
 # mouse-debounce
 
-[ภาษาไทย](README.th.md)
-
 Fixes a mouse that double-clicks when you click once. It sits in the Windows system tray and drops the false second click of a worn switch. Each button has its own on/off setting and threshold in milliseconds.
 
 ## Usage
